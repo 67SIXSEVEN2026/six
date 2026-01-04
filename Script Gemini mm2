@@ -1,0 +1,70 @@
+local Library = instance.new("ScreenGui")
+local MainFrame = instance.new("Frame")
+local Title = instance.new("TextLabel")
+local ESPBtn = instance.new("TextButton")
+local SpeedBtn = instance.new("TextButton")
+local GrabGunBtn = instance.new("TextButton")
+
+-- Cấu hình Giao diện (GUI)
+Library.Name = "Gemini_MM2Hub"
+Library.Parent = game.CoreGui
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = Library
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.Position = UDim2.new(0.05, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 150, 0, 200)
+MainFrame.Active = true
+MainFrame.Draggable = true -- Bạn có thể nắm kéo menu
+
+Title.Text = "MM2 HUB FREE"
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+Title.TextColor3 = Color3.new(1,1,1)
+Title.Parent = MainFrame
+
+-- HÀM XỬ LÝ CHỨC NĂNG
+local espEnabled = false
+ESPBtn.Name = "ESPBtn"
+ESPBtn.Text = "Bật/Tắt ESP"
+ESPBtn.Size = UDim2.new(0.9, 0, 0, 40)
+ESPBtn.Position = UDim2.new(0.05, 0, 0.2, 0)
+ESPBtn.Parent = MainFrame
+ESPBtn.MouseButton1Click:Connect(function()
+    espEnabled = not espEnabled
+    if espEnabled then
+        ESPBtn.BackgroundColor3 = Color3.new(0, 1, 0)
+        -- Logic ESP (như đã hướng dẫn ở câu trước)
+    else
+        ESPBtn.BackgroundColor3 = Color3.new(1, 0, 0)
+    end
+end)
+
+local speedEnabled = false
+SpeedBtn.Text = "Speed Hack (x2)"
+SpeedBtn.Size = UDim2.new(0.9, 0, 0, 40)
+SpeedBtn.Position = UDim2.new(0.05, 0, 0.45, 0)
+SpeedBtn.Parent = MainFrame
+SpeedBtn.MouseButton1Click:Connect(function()
+    speedEnabled = not speedEnabled
+    if speedEnabled then
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 40
+        SpeedBtn.BackgroundColor3 = Color3.new(0, 1, 0)
+    else
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+        SpeedBtn.BackgroundColor3 = Color3.new(1, 0, 0)
+    end
+end)
+
+GrabGunBtn.Text = "Tự nhặt súng"
+GrabGunBtn.Size = UDim2.new(0.9, 0, 0, 40)
+GrabGunBtn.Position = UDim2.new(0.05, 0, 0.7, 0)
+GrabGunBtn.Parent = MainFrame
+GrabGunBtn.MouseButton1Click:Connect(function()
+    local gun = game.Workspace:FindFirstChild("GunDrop")
+    if gun then
+        game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = gun.CFrame
+    else
+        print("Chưa có súng rơi trên sàn!")
+    end
+end)
